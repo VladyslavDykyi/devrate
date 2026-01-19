@@ -1,0 +1,86 @@
+data "aws_region" "current_region" {}
+
+data "aws_caller_identity" "current_user" {}
+
+data "aws_availability_zones" "availability_zones" {}
+
+data "aws_security_group" "vpc_frontend_security_group" {
+  name = var.vpc_frontend_security_group
+}
+
+data "aws_key_pair" "keypair" {
+  key_name = var.front_key
+}
+
+data "aws_iam_instance_profile" "aws_iam_instance_profile_frontend" {
+  name = var.instance_profile_frontend
+}
+
+data "aws_vpcs" "all_vpcs" {}
+
+
+data "aws_subnets" "default_subnets" {
+  filter {
+    name   = "vpc-id"
+    values = [var.vpc]
+  }
+
+
+  filter {
+    name = "tag:Name"
+    values = [
+      "Default subnet for eu-north-1b", "Default subnet for eu-north-1a",
+      "Default subnet for eu-north-1c"
+    ]
+  }
+
+}
+
+data "aws_iam_role" "ecs_task_execution_role_arn" {
+  name = var.ecs_ex_role_frontend
+}
+data "aws_iam_role" "ecs_instance_role" {
+  name = var.ecs-inst-role-frontend
+}
+
+data "aws_ami" "aws_linux_latest_ecs" {
+  most_recent = true
+  owners      = ["amazon"]
+  filter {
+    name   = "name"
+    values = ["amzn2-ami-ecs-kernel-5.10-hvm-2.0.20240712-x86_64-ebs"]
+  }
+}
+
+data "aws_instances" "filtered_instances" {
+  filter {
+    name   = "tag:Name"
+    values = [var.ecs_front_instance_tag]
+  }
+}
+
+data "aws_instance" "filtered_instance_details" {
+  for_each    = toset(data.aws_instances.filtered_instances.ids)
+  instance_id = each.value
+}
+
+data "aws_lb" "lb" {
+  name       = aws_lb.front_ecs_alb.name
+  depends_on = [aws_lb.front_ecs_alb]
+}
+
+data "aws_route53_zone" "front_dns_zone" {
+  name = var.domain_name
+}
+
+data "aws_s3_bucket" "front-logs" {
+  bucket = var.bucket_name_logs
+}
+
+data "aws_acm_certificate" "domain_cert" {
+  domain   = var.domain_name
+  statuses = ["ISSUED"]
+  tags = {
+    "Name" = var.domain_name
+  }
+}

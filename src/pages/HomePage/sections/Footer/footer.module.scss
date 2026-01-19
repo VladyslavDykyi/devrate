@@ -1,0 +1,230 @@
+@use '../../styles/scss/mediaBreakpoints.scss' as *;
+
+.footer {
+  padding-block: 90px;
+  background-color: #1d1d1dcc;
+
+  @include tablet {
+    padding-block: 60px;
+  }
+
+  @include tablet {
+    padding-block: 40px;
+  }
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+
+    @include tablet-large {
+      grid-gap: 24px;
+    }
+
+    @include tablet {
+      flex: 2;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: flex-start;
+      grid-gap: 48px;
+    }
+
+    @include tablet {
+      grid-gap: 72px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    gap: 60px;
+    justify-content: space-between;
+    width: 100%;
+
+    @include tablet-large {
+      gap: 24px;
+      flex-direction: column;
+    }
+
+    @include tablet {
+      max-width: 100%;
+    }
+
+    @include phone {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  &__social {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    @include desktop-macbook {
+      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    width: 214px;
+
+    @include desktop-macbook {
+      display: inline-block;
+      width: 192px;
+      height: 55px;
+    }
+  }
+
+  &__socialIcons {
+    display: flex;
+    gap: 15px;
+
+    & > a {
+      img {
+        width: 54px;
+        height: 54px;
+        transition: all 0.3s linear;
+
+        &:hover {
+          background-color: #ceb0fa29;
+          border-radius: 4px;
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    @include tablet {
+      gap: 4px;
+    }
+  }
+
+  &__descriptions {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    color: #fff;
+    margin-bottom: 16px;
+    max-width: 530px;
+
+    @include desktop-macbook {
+      font-size: 14px;
+    }
+
+    @include tablet-large {
+      max-width: 100%;
+    }
+
+    @include phone {
+      display: none;
+    }
+  }
+
+  &__developerName {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 150%;
+    text-transform: uppercase;
+    color: #fff;
+
+    > a > img {
+      display: inline-block;
+      vertical-align: middle;
+      width: 161px;
+      height: 48px;
+    }
+
+    @include desktop-macbook {
+      font-size: 18px;
+
+      > a > img {
+        width: 121px;
+        height: 36px;
+      }
+    }
+  }
+
+  &__developerLink {
+    display: inline-block;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 150%;
+    text-transform: lowercase;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    color: #b78af7;
+    margin-bottom: 20px;
+    transition: all 0.2s linear;
+
+    &:hover {
+      color: #8133f1;
+    }
+
+    &:active {
+      color: #5900d9;
+    }
+
+    @include phone {
+      font-size: 18px;
+    }
+  }
+
+  &__policies {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  &__policyLink {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-align: center;
+    color: #b78af7;
+    transition: all 0.3s linear;
+
+    &:hover {
+      color: #8133f1;
+    }
+
+    &:active {
+      color: #5900d9;
+    }
+
+    @include tablet {
+      font-weight: 400;
+      font-size: 16px;
+    }
+  }
+
+  &__copyright {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+
+    @include desktop-macbook {
+      font-size: 14px;
+      max-width: 444px;
+    }
+  }
+
+  &__copyrightYear {
+    color: #fff;
+  }
+
+  &__trademarks {
+    color: #a9a9aa;
+    max-width: 23.125rem;
+
+    @include desktop {
+      max-width: 100%;
+    }
+  }
+}
